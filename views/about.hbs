@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <script src="/js/slider.js"></script>
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us | Sri Venkateswara Builders</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🏗️ Sri Venkateswara Builders</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <!-- About Hero -->
+  <section class="about-hero">
+    <div class="overlay"></div>
+    <div class="about-text">
+      <h1>About Us</h1>
+      <p>Building a better tomorrow, one project at a time.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-content">
+  <div class="container">
+    <div class="slides">
+        <img class="active"  src="Images/Slide1.jpg" alt="Construction Work 1">
+        <img src="Images/Slide2.jpg" alt="Construction Work 2">
+        <img src="Images/Slide3.jpg" alt="Construction Work 3">
+        <img src="Images/Slide4.jpg" alt="Construction Work 4">
+        <img src="Images/Slide5.jpg" alt="Construction Work 5">
+        <img src="Images/Slide6.jpg" alt="Construction Work 6">
+
+        <img src="Images/Slide1.jpg" alt="Construction Work 1">
+      
+      
+      </div>
+    </div>
+      <div class="about-info">
+        <h2>Who We Are</h2>
+        <p>
+          Sri Venkateswara Builders has been a trusted name in the industry for over 25 years, delivering 
+          top-notch residential, commercial, and industrial projects. Our focus is on quality craftsmanship, 
+          innovative design, and customer satisfaction.
+        </p>
+        <p>
+          From dream homes to high-rise buildings, we ensure every project is handled with care, 
+          integrity, and professionalism.
+        </p>
+
+        <div class="contact-box">
+          <h3>📞 Get in Touch</h3>
+          <p><i class="fa-solid fa-envelope">Email:</i> 
+            <a href="mailto:venkateshwarabuilder@gmail.com">venkateshwarabuilder@gmail.com</a>
+          </p>
+          <p><i class="fa-brands fa-whatsapp">Whatsapp:</i> 
+            <a href="https://wa.me/91999451275" target="_blank">+91 9994512753</a>
+          </p>
+          <p>
+    <i class="fa-solid fa-location-dot"></i>
+    <strong>Address:</strong><br>
+    Sri Venkateswara Builders,<br>
+    No. 2/4,Rajiv Ganthi Street,<br>
+    New perungalathur, Chennai – 600063,<br>
+    Tamil Nadu, India.
+  </p>
+
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  const slides = document.querySelectorAll('.slides img');
+  let current = 0;
+
+  function showNextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }
+
+  setInterval(showNextSlide, 4000);
+</script>
+
+<script>
+  // Smooth scroll for internal links
+  document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      // Only handle links within same page
+      const href = this.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+<script>
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (scrollY >= sectionTop - sectionHeight / 3) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}` || link.getAttribute("href") === `/#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+
+  <footer>
+    <p>© 2025 Sri Venkateswara Builders | Excellence in Every Brick</p>
+  </footer>
+</body>
+</html>
+

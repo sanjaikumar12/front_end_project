@@ -1,0 +1,117 @@
+<main class="container">
+<div style="margin-top:22px">
+<a href="#projects" class="cta">View Projects</a>
+</div>
+</div>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Welcome to Venkateswara Builders</h2>
+      <p>We construct more than buildings;we build hope</p>
+    </div>
+  </section>
+
+
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="features">
+<div class="feature"><h3>Design & Architecture</h3><p>Concept sketches and drawings.</p></div>
+<div class="feature"><h3>Construction</h3><p>Certified materials and management.</p></div>
+<div class="feature"><h3>Interiors & Finishes</h3><p>Smart home wiring and elegant interiors.</p></div>
+</div>
+</section>
+
+
+<section id ="projects" ,class="recent-projects container">
+  <h2>Recent Projects</h2>
+  <div class="project-gallery">
+    <div class="project-card">
+      <img src="Images/project1.jpg" alt="Project 1">
+      <div class="project-info">
+        <h4>Modern Duplex</h4>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="Images/project2.jpg" alt="Project 2">
+      <div class="project-info">
+        <h4>Villa Construction</h4>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="Images/project 3.jpg" alt="Project 3">
+      <div class="project-info">
+        <h4>Contemporary House</h4>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="Images/project4.jpg" alt="Project 4">
+      <div class="project-info">
+        <h4>Luxury Duplex</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+<h2>Get a free estimate</h2>
+<div class="enquiry">
+<form action="/send-enquiry" method="post">
+<div class="form-grid">
+<input name="name" placeholder="Full name" required>
+<input name="phone" placeholder="Phone number" required>
+<input name="email" placeholder="Email" required>
+<select name="service">
+<option>New build</option>
+<option>Renovation</option>
+<option>Interiors</option>
+</select>
+</div>
+<textarea name="message" placeholder="Project details"></textarea>
+<button type="submit" class="cta">Send Enquiry</button>
+</form>
+</div>
+</section>
+<script>
+  // Smooth scroll for internal links
+  document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      // Only handle links within same page
+      const href = this.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+<script>
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (scrollY >= sectionTop - sectionHeight / 3) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}` || link.getAttribute("href") === `/#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+
+</main>
